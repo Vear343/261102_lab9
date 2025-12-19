@@ -11,7 +11,10 @@ int main(){
 	cout << "Enter amount you can pay per year: ";
 	cin >> payment;
 
+	int i = 1;
 	per_interest = per_interest/100;
+	new_balance = loan;
+	prev_balance = loan;
 
 	//use 'setw' to set width of table and 'left' to set left-alignment
 	//you can change input argument of 'setw()' to see the effect
@@ -25,18 +28,6 @@ int main(){
 	cout << "\n";
 	
 	//use 'fixed' and 'setprecision' to fix the number of decimal digits for displaying
-	//you can change input argument of 'setprecision()' to see the effect
-	// cout << fixed << setprecision(2); 
-	// cout << setw(13) << left << 1; 
-	// cout << setw(13) << left << 1000.0;
-	// cout << setw(13) << left << 50.0;
-	// cout << setw(13) << left << 1050.0;
-	// cout << setw(13) << left << 100.0;
-	// cout << setw(13) << left << 950.0;
-	// cout << "\n";	
-	int i = 1;
-	prev_balance = loan;
-
 	while ( new_balance > 0){
 		interest = prev_balance * per_interest;
 		total = prev_balance + interest;
@@ -55,7 +46,8 @@ int main(){
 		}
 		
 		cout << setw(13) << left << payment;
-		cout << setw(13) << left << new_balance << "\n";
+		cout << setw(13) << left << new_balance;
+		cout << "\n";
 		
 		i++;
 		prev_balance = new_balance;
